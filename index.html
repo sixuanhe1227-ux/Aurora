@@ -1,0 +1,2526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>何思萱 | Sixuan He - 个人作品集简历</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --bg-color: #F3F3F1; /* 更接近 Akio 的米灰色 */
+            --card-bg: #ffffff;
+            --text-main: #111111; /* 更深的黑 */
+            --text-sub: #666666;
+            --accent: #FF4D00; /* Akio 常用的鲜艳强调色，或者保持之前的金色 */
+            --radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 隐藏滚动条但保留功能 */
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            mix-blend-mode: difference; /* 让导航栏在任何背景下可见 */
+            color: #fff;
+        }
+        
+        .navbar > div {
+            pointer-events: auto;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .lang-toggle {
+            pointer-events: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid currentColor;
+            opacity: 0.7;
+        }
+
+        .lang-toggle:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .lang-toggle .separator {
+            opacity: 0.5;
+            margin: 0 4px;
+        }
+
+        .lang-toggle .lang-option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .lang-toggle .lang-option.active {
+            font-weight: 700;
+            opacity: 1;
+        }
+
+        .lang-toggle .lang-option.inactive {
+            opacity: 0.5;
+        }
+
+        .resume-download {
+            pointer-events: auto;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            user-select: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid currentColor;
+            opacity: 0.7;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .resume-download:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 16px 40px;
+            pointer-events: auto;
+            mix-blend-mode: normal;
+            color: var(--text-main);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* 新版物理交互 Hero 区域 */
+        #physics-hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            cursor: crosshair; /* 更有设计感的鼠标 */
+        }
+
+        /* 粒子背景 */
+        #particle-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFade 4s ease-in-out infinite;
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        @keyframes particleFade {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* 底部文字容器 */
+        .bottom-text-group {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 66vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px 4vw;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .line-1 {
+            font-size: clamp(3rem, 9vw, 12rem);
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5vh;
+            width: 100%;
+            text-align: left;
+        }
+
+        .line-2 {
+            font-size: clamp(1.5rem, 4vw, 4rem);
+            color: var(--text-main); /* 颜色加深 */
+            width: 100%;
+            text-align: justify;
+            text-align-last: justify;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            opacity: 0.8;
+            margin-bottom: 2vh;
+        }
+
+        /* 物理元素样式 - Akio 风格 */
+        .phy-tag {
+            position: absolute;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.2vh 2.5vw;
+            background: #fff;
+            border: 2px solid #000; /* 粗黑边框 */
+            border-radius: 100px;
+            font-size: clamp(14px, 1.5vw, 24px);
+            font-weight: 700;
+            color: #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1); /* 硬阴影 */
+            cursor: grab;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 2;
+            transform: translate3d(0,0,0);
+            will-change: transform;
+            /* 移除 transition，完全交给物理引擎 */
+        }
+
+        /* 反色样式 */
+        .phy-tag.dark {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+        }
+
+        /* 强调色样式 */
+        .phy-tag.accent {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+        }
+
+        .phy-tag:active {
+            cursor: grabbing;
+            box-shadow: 2px 2px 0px rgba(0,0,0,1); /* 点击时阴影变小 */
+        }
+        
+        .phy-tag.dark:active {
+            box-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        /* 装饰元素 */
+        .phy-deco {
+            position: absolute;
+            background: #000;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            box-shadow: none;
+        }
+        
+        /* 基础圆圈 */
+        .phy-circle {
+            border-radius: 50%;
+            background: #000;
+        }
+
+        /* 镂空星星的圆圈 */
+        .phy-circle-star {
+            border-radius: 50%;
+            background: #000;
+            /* 使用 mask 实现镂空 */
+            -webkit-mask: 
+                linear-gradient(#fff, #fff), /* 整个圆 */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E") center/60% no-repeat; /* 中间的星星 */
+            -webkit-mask-composite: xor; /* 异或操作，重叠部分变透明 */
+            mask: 
+                linear-gradient(#fff, #fff),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'/%3E%3C/svg%3E") center/60% no-repeat;
+            mask-composite: exclude;
+        }
+
+        /* 镂空箭头的圆圈 */
+        .phy-circle-arrow {
+            border-radius: 50%;
+            background: #000;
+            /* 使用 mask 实现镂空 */
+            -webkit-mask: 
+                linear-gradient(#fff, #fff),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E") center/60% no-repeat;
+            -webkit-mask-composite: xor;
+            mask: 
+                linear-gradient(#fff, #fff),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z'/%3E%3C/svg%3E") center/60% no-repeat;
+            mask-composite: exclude;
+        }
+        
+        .phy-star {
+            background: var(--accent);
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        
+        /* 图片样式 */
+        .phy-img {
+            position: absolute;
+            border-radius: 16px;
+            border: 2px solid #000;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 4px 4px 0px rgba(0,0,0,1);
+            z-index: 2;
+            cursor: grab;
+        }
+        .phy-img:active { cursor: grabbing; box-shadow: 2px 2px 0px rgba(0,0,0,1); }
+
+        /* 个人介绍页模块 */
+        .intro-section {
+            padding: clamp(70px, 8vw, 110px) clamp(18px, 4vw, 56px);
+            background-color: var(--bg-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-container {
+            max-width: clamp(980px, 92vw, 1800px);
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(320px, 1.05fr) minmax(380px, 1.95fr);
+            gap: clamp(16px, 3vw, 36px);
+            align-items: start;
+        }
+
+        .right-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .intro-photo {
+            width: 100%;
+            height: clamp(380px, 32vw, 720px);
+            display: flex;
+            align-items: stretch;
+            justify-content: flex-start;
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .intro-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: left center;
+            transition: transform 0.5s ease;
+            border-radius: 0;
+        }
+
+        .intro-photo:hover img {
+            transform: scale(1.05);
+        }
+
+        .intro-chart-container {
+            width: 100%;
+            height: clamp(260px, 18vw, 420px);
+            position: relative;
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 18px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 动态数字卡片行 */
+        .stats-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: #fff;
+            padding: 20px 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: var(--accent);
+        }
+
+        .stat-num {
+            font-size: clamp(1.25rem, 1.35vw, 2rem);
+            font-weight: 800;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        
+        .stat-num span {
+            font-size: clamp(0.9rem, 1vw, 1.25rem);
+            vertical-align: super;
+        }
+
+        .stat-desc {
+            font-size: clamp(0.75rem, 0.8vw, 0.9rem);
+            color: var(--text-sub);
+            line-height: 1.3;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .intro-container {
+                max-width: 100%;
+                grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.6fr);
+            }
+            
+            .intro-photo {
+                height: clamp(340px, 40vw, 560px);
+            }
+            
+            .intro-chart-container {
+                height: clamp(240px, 22vw, 360px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .intro-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .intro-photo {
+                height: clamp(360px, 54vw, 460px);
+            }
+            
+            .intro-chart-container {
+                height: clamp(320px, 60vw, 420px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .intro-photo {
+                height: clamp(300px, 70vw, 380px);
+            }
+            
+            .intro-chart-container {
+                height: clamp(280px, 70vw, 360px);
+            }
+            .stats-row { gap: 12px; }
+        }
+
+        @media (max-width: 576px) {
+            .intro-photo {
+                height: clamp(260px, 78vw, 320px);
+            }
+            
+            .intro-chart-container {
+                height: clamp(260px, 78vw, 320px);
+            }
+            .stats-row { grid-template-columns: 1fr; }
+        }
+
+        /* 大屏：照片更靠左（视觉更大但不挤占右侧内容） */
+        @media (min-width: 993px) {
+            .intro-photo {
+                margin-left: calc(-1 * clamp(0px, 1.6vw, 28px));
+            }
+        }
+
+        /* Ask HSX 模块 */
+        .ask-hsx-container {
+            max-width: 800px;
+            margin: 80px auto 0;
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .ask-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .ask-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+            margin-bottom: 25px;
+        }
+
+        .ask-input-group {
+            display: flex;
+            gap: 10px;
+            position: relative;
+        }
+
+        .ask-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .ask-input:focus {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(255, 77, 0, 0.1);
+        }
+
+        .ask-btn {
+            padding: 0 30px;
+            background: var(--text-main);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ask-btn:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .ask-tags {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ask-tag {
+            font-size: 0.8rem;
+            padding: 6px 12px;
+            background: #f5f5f5;
+            border-radius: 20px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ask-tag:hover {
+            background: #eee;
+            color: #000;
+        }
+        
+        .ai-response {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none; /* 默认隐藏 */
+            border-left: 4px solid var(--accent);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 上面已经有 intro 的响应式规则，这里去掉重复覆盖，避免自适应冲突 */
+
+        /* 卡片网格区域 */
+        .cards-section {
+            padding: 100px 40px;
+            min-height: 100vh;
+            background: var(--bg-color);
+            position: relative;
+            z-index: 2; /* 确保在物理层之上 */
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: grab;
+            animation: dropIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .card:active {
+            cursor: grabbing;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        @keyframes dropIn {
+            0% {
+                transform: translateY(100px) scale(0.9);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 为不同卡片添加不同的延迟 */
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        .card:nth-child(8) { animation-delay: 0.8s; }
+
+        /* 卡片内容样式 */
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        /* 统计卡片 */
+        .stat-card {
+            text-align: center;
+            padding: 40px 30px;
+        }
+
+        .stat-card .num {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .stat-card .label {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        /* 案例卡片 */
+        .case-card {
+            border-left: 4px solid var(--accent);
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #eee;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* 图片卡片 */
+        .photo-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+            
+            .bottom-text-group {
+                padding: 20px;
+                height: 50vh; /* 手机上稍微小一点 */
+            }
+        
+            .cards-section {
+                padding: 60px 20px;
+            }
+        
+            .section-title {
+                font-size: 2rem;
+            }
+        
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* 案例板块（视频 + 图片） */
+        .cases-section {
+            padding: 100px 40px;
+            background-color: #f9f9f7;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cases-header {
+            max-width: 1200px;
+            margin: 0 auto 50px;
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: flex-end;
+        }
+
+        .cases-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text-main);
+        }
+
+        .cases-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            max-width: 420px;
+        }
+
+        .cases-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 24px;
+        }
+
+        .case-main,
+        .case-side {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .case-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-sub);
+            margin-bottom: 10px;
+        }
+
+        .case-label-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .case-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .case-meta {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+        }
+
+        .case-video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 */
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 14px;
+            background: #000;
+        }
+
+        .case-video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .case-note {
+            font-size: 0.78rem;
+            color: var(--text-sub);
+        }
+
+        /* 右侧活动图片滚动展示 */
+        .case-scroll-viewport {
+            margin-top: 12px;
+            height: 340px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            background: #f2f2f2;
+            border: 1px solid rgba(0,0,0,0.04);
+            cursor: grab;
+            touch-action: pan-y;
+        }
+
+        .case-scroll-viewport.dragging {
+            cursor: grabbing;
+        }
+
+        .case-scroll-viewport::before,
+        .case-scroll-viewport::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 70px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .case-scroll-viewport::before {
+            top: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.95), rgba(255,255,255,0));
+        }
+
+        .case-scroll-viewport::after {
+            bottom: 0;
+            background: linear-gradient(to top, rgba(255,255,255,0.95), rgba(255,255,255,0));
+        }
+
+        .case-scroll-track {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px;
+            will-change: transform;
+        }
+
+        .case-scroll-item {
+            height: 150px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eaeaea;
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .case-scroll-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease, filter 0.35s ease;
+            filter: grayscale(10%);
+        }
+
+        .case-scroll-item:hover img {
+            transform: scale(1.06);
+            filter: grayscale(0%) brightness(1.04);
+        }
+
+        .case-tags {
+            margin-top: 12px;
+        }
+
+        .case-tags .tag {
+            margin-bottom: 4px;
+        }
+
+        .cases-footer-text {
+            margin-top: 18px;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        @media (max-width: 992px) {
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cases-section {
+                padding: 70px 20px;
+            }
+            .cases-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .case-scroll-viewport {
+                height: 270px;
+            }
+        }
+        
+        /* 艺术画廊模块 */
+        .gallery-section {
+            padding: 100px 40px;
+            background-color: #111; /* 深色背景区分 */
+            color: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 60px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .gallery-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .gallery-subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.6);
+            max-width: 400px;
+            text-align: right;
+        }
+
+        /* 横向滚动艺术画廊 */
+        .gallery-grid {
+            position: relative;
+        }
+
+        .gallery-scroll-viewport {
+            width: 100%;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+        .gallery-scroll-viewport.dragging {
+            cursor: grabbing;
+        }
+
+        .gallery-scroll-track {
+            display: flex;
+            gap: 16px;
+            will-change: transform;
+        }
+
+        .gallery-item {
+            position: relative;
+            width: clamp(220px, 23vw, 340px);
+            height: clamp(280px, 30vw, 430px);
+            flex: 0 0 auto;
+            background: #222;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: grayscale(10%);
+            transition: transform 0.5s ease, filter 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%) brightness(1.08);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 42px rgba(0, 0, 0, 0.42);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .gallery-subtitle {
+                text-align: left;
+            }
+            .gallery-scroll-track {
+                gap: 12px;
+            }
+            .gallery-item {
+                width: clamp(180px, 58vw, 270px);
+                height: clamp(240px, 72vw, 360px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">SIXUAN HE</div>
+        <div class="navbar-right">
+            <div class="contact">INFO@SIXUAN.DESIGN</div>
+            <a href="./何思萱简历2026_副本.pdf" download class="resume-download" title="Download Resume">📄 简历</a>
+            <div class="lang-toggle" id="langToggle">
+                <span class="lang-option active" data-lang="zh">中</span>
+                <span class="separator">/</span>
+                <span class="lang-option inactive" data-lang="en">EN</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 物理交互 Hero 区域 -->
+    <div id="physics-hero">
+        <!-- 粒子背景效果 -->
+        <div id="particle-background"></div>
+        <div class="bottom-text-container bottom-text-group">
+            <div class="line-1" data-i18n="hero.title">关于我的N种可能</div>
+            <div class="line-2" data-i18n="hero.subtitle">我不定义边界，我只打碎它</div>
+        </div>
+        <!-- 物理元素将通过 JS 动态插入到这里 -->
+    </div>
+
+    <!-- 个人介绍 & 雷达图区域 -->
+    <section class="intro-section">
+        <div class="intro-container">
+            <!-- 左侧照片 -->
+            <div class="intro-photo">
+                <img src="./个人站素材/13fd0abd078c5c007e28afb6679606cc.jpg" alt="何思萱">
+            </div>
+            
+            <div class="right-content">
+                <!-- 右侧雷达图 -->
+                <div class="intro-chart-container">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+                
+                <!-- 动态数字卡片 -->
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-num" data-target="100">0<span>万+</span></div>
+                        <div class="stat-desc" data-i18n="stats.stat1">累计输出奖项申报文字</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-target="100">0<span>+</span></div>
+                        <div class="stat-desc" data-i18n="stats.stat2">累计国家部委等省市级奖项</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-target="490">0<span>万+</span></div>
+                        <div class="stat-desc" data-i18n="stats.stat3">品牌论坛云端观看人次</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-target="63">0<span>+</span></div>
+                        <div class="stat-desc" data-i18n="stats.stat4">国内各类展会、论坛和行业峰会活动执行策划</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num" data-target="75">0<span>%</span></div>
+                        <div class="stat-desc" data-i18n="stats.stat5">企业舆情负面案件信息的撤销成功率</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ask HSX 模块 -->
+        <div class="ask-hsx-container">
+            <h3 class="ask-title" data-i18n="ask.title">Ask HSX (AI Version)</h3>
+            <p class="ask-subtitle" data-i18n="ask.subtitle">"想了解更多？输入关键词，让 AI 替我回答你关于专业、经历或合作的问题。"</p>
+            
+            <div class="ask-input-group">
+                <input type="text" class="ask-input" id="hsxInput" data-i18n-placeholder="ask.placeholder">
+                <button class="ask-btn" onclick="askHSX()" data-i18n="ask.send">发送</button>
+            </div>
+            
+            <div class="ask-tags">
+                <span class="ask-tag" onclick="fillInput('你的核心优势是什么？')" data-i18n="ask.q1">你的核心优势是什么？</span>
+                <span class="ask-tag" onclick="fillInput('如何看待AI对设计行业的影响？')" data-i18n="ask.q2">如何看待AI对设计行业的影响？</span>
+                <span class="ask-tag" onclick="fillInput('在危机中如何处理突发状况？')" data-i18n="ask.q3">在危机中如何处理突发状况？</span>
+                <span class="ask-tag" onclick="fillInput('你的工作风格是怎样的？')" data-i18n="ask.q4">你的工作风格是怎样的？</span>
+                <span class="ask-tag" onclick="fillInput('你如何看待跨界？')" data-i18n="ask.q5">你如何看待跨界？</span>
+                <span class="ask-tag" onclick="fillInput('你做过哪些标准和备案工作？')" data-i18n="ask.q6">你做过哪些标准和备案工作？</span>
+                <span class="ask-tag" onclick="fillInput('你的EDM与海外社媒数据怎么样？')" data-i18n="ask.q7">你的EDM与海外社媒数据怎么样？</span>
+            </div>
+
+            <div class="ai-response" id="aiResponse"></div>
+        </div>
+    </section>
+
+    <!-- 卡片网格区域 -->
+    <section class="cards-section">
+        <h2 class="section-title" data-i18n="cards.title">专业档案</h2>
+        <div class="container">
+            <div class="card">
+                <h3 data-i18n="cards.c1_title">艺术进化论</h3>
+                <p data-i18n="cards.c1_text">"审美是我的底层代码，执行是我的交互界面。" 作为硕士，我深知活动不仅是流程堆砌。数媒训练赋予我独特的"导演视角"：策划时预判视觉张力，执行时用专业设计语言降本增效。</p>
+            </div>
+
+            <div class="card photo-card">
+                <img src="./个人站素材/13fd0abd078c5c007e28afb6679606cc.jpg" alt="何思萱">
+            </div>
+
+            <div class="card case-card">
+                <h3 data-i18n="cards.c3_title">核心案例</h3>
+                <p data-i18n="cards.c3_text">在 2025 科创汇联高峰论坛中，通过精准研读政策并申报，实现场地费全免，统筹千人级现场，达成 490 万+ 云端观看量。</p>
+                <div>
+                    <span class="tag" data-i18n="tags.political">政企沟通</span>
+                    <span class="tag" data-i18n="tags.resources">资源整合</span>
+                    <span class="tag" data-i18n="tags.execution">极致执行</span>
+                </div>
+            </div>
+
+            <div class="card stat-card">
+                <span class="num">100+项</span>
+                <span class="label" data-i18n="cards.s1">省市级奖项申报成功</span>
+            </div>
+
+            <div class="card stat-card">
+                <span class="num">63场</span>
+                <span class="label" data-i18n="cards.s2">峰会活动执行经验</span>
+            </div>
+
+            <div class="card stat-card">
+                <span class="num">200+</span>
+                <span class="label" data-i18n="cards.s3">海外社媒视频剪辑发布</span>
+            </div>
+
+            <div class="card stat-card">
+                <span class="num">95%</span>
+                <span class="label" data-i18n="cards.s4">EDM 最高打开率</span>
+            </div>
+
+            <div class="card">
+                <h3 data-i18n="cards.c8_title">专业技能</h3>
+                <p data-i18n="cards.c8_text">会展策划 · 活动执行 · 数字媒体设计 · AI 应用 · 项目管理 · 营销传播</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 案例板块（视频 + 图片） -->
+    <section class="cases-section">
+        <div class="cases-header">
+            <div class="cases-title">案例现场</div>
+            <div class="cases-subtitle">
+                用一支镜头和几张照片，记录从<b>策略落地</b>到<b>现场执行</b>的完整闭环。这里放的是我亲自操盘或深度参与的活动片段。
+            </div>
+        </div>
+
+        <div class="cases-grid">
+            <!-- 左侧主视频案例 -->
+            <div class="case-main">
+                <div class="case-label">
+                    <span class="case-label-dot"></span>
+                    KEY CASE · HIGHLIGHT VIDEO
+                </div>
+                <h3 class="case-title">2025 科创汇联高峰论坛 · 精剪回顾</h3>
+                <div class="case-meta">千人级现场 / 490 万+ 云端观看 / 全流程统筹执行</div>
+                <div class="case-video-wrapper">
+                    <!-- 在此替换为你自己的活动视频文件 -->
+                    <video src="./个人站素材/活动/25年科创汇联.mp4" controls playsinline preload="metadata"></video>
+                </div>
+                <p class="case-note">
+                    * 视频为占位示例，请将路径替换为你自己的活动短片（支持 mp4），即可在网页中直接播放。
+                </p>
+            </div>
+
+            <!-- 右侧图片拼贴案例 -->
+            <div class="case-side">
+                <div class="case-label">
+                    <span class="case-label-dot"></span>
+                    PHOTO STORY · CASE BOARD
+                </div>
+                <h3 class="case-title">展会与峰会现场片段</h3>
+                <div class="case-meta">从前期筹备到灯光亮起，每一帧都是“责任感”的注脚。</div>
+
+                <div class="case-scroll-viewport" id="activityThumbViewport" aria-label="活动图片滚动展示"></div>
+
+                <div class="case-tags">
+                    <span class="tag">峰会执行</span>
+                    <span class="tag">展会搭建</span>
+                    <span class="tag">舞美设计</span>
+                    <span class="tag">现场控场</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 艺术画廊模块 -->
+    <section class="gallery-section">
+        <div class="gallery-header">
+            <h2 class="gallery-title" data-i18n="gallery.title">艺术视界</h2>
+            <div class="gallery-subtitle" data-i18n="gallery.subtitle">"镜头捕捉瞬间，画笔重构世界。这里存放着我对光影的偏执与色彩的狂想。"</div>
+        </div>
+        
+        <div class="gallery-grid" id="artGallery">
+            <!-- 画廊内容将由 JavaScript 动态生成 -->
+        </div>
+    </section>
+
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 粒子背景效果 - 流动的动效
+        (function() {
+            const container = document.getElementById('particle-background');
+            if (!container) return;
+
+            // 粒子数量
+            const particleCount = 100;
+
+            // 创建粒子
+            function createParticles() {
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // 随机大小和不透明度
+                    const size = 2 + Math.random() * 8; // 2-10px
+                    const opacity = 0.3 + Math.random() * 0.7; // 0.3-1.0
+                    
+                    particle.style.width = size + 'px';
+                    particle.style.height = size + 'px';
+                    particle.style.opacity = opacity;
+                    
+                    // 随机颜色深浅
+                    const brightness = 40 + Math.random() * 60; // 40-100%
+                    particle.style.backgroundColor = `hsl(20, 100%, ${brightness}%)`;
+                    particle.style.boxShadow = `0 0 ${size * 2}px hsl(20, 100%, ${brightness}%)`;
+                    
+                    container.appendChild(particle);
+                    animateParticle(particle);
+                }
+            }
+
+            // 动画粒子
+            function animateParticle(particle) {
+                // 随机起始位置
+                const startX = Math.random() * 100;
+                const startY = Math.random() * 100;
+                
+                // 随机目标位置
+                const targetX = Math.random() * 100;
+                const targetY = Math.random() * 100;
+                
+                // 随机延迟和持续时间
+                const delay = Math.random() * 2;
+                const duration = 8 + Math.random() * 12; // 8-20秒
+                
+                // 设置初始位置
+                particle.style.left = startX + '%';
+                particle.style.top = startY + '%';
+
+                // 定期更新粒子位置，使其平滑流动
+                let startTime = null;
+                function updatePosition(timestamp) {
+                    if (!startTime) startTime = timestamp;
+                    const elapsed = timestamp - startTime;
+                    const progress = Math.min(elapsed / (duration * 1000), 1);
+                    
+                    // 缓动函数 - 更自然的流动效果
+                    const easeInOut = progress < 0.5 ? 4 * progress * progress * progress : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                    
+                    // 计算当前位置
+                    const currentX = startX + (targetX - startX) * easeInOut;
+                    const currentY = startY + (targetY - startY) * easeInOut;
+                    
+                    particle.style.left = currentX + '%';
+                    particle.style.top = currentY + '%';
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(updatePosition);
+                    } else {
+                        // 到达目标后，重新开始动画
+                        setTimeout(() => {
+                            animateParticle(particle);
+                        }, 1000);
+                    }
+                }
+
+                requestAnimationFrame(updatePosition);
+            }
+
+            // 初始化
+            createParticles();
+        })();
+
+        // ---------------------------------------------------------
+        // Matter.js 物理引擎实现
+        // ---------------------------------------------------------
+        (function() {
+            const container = document.getElementById('physics-hero');
+            if (!container || !window.Matter) return;
+
+            const { Engine, Render, Runner, World, Bodies, Body, Events, Mouse, MouseConstraint, Composite } = Matter;
+
+            // 创建引擎
+            const engine = Engine.create();
+            const world = engine.world;
+
+            // 设置渲染器（虽然我们用 DOM 渲染，但需要 Runner 来驱动逻辑）
+            // 这里不创建 Matter.Render canvas，而是直接操作 DOM
+            const runner = Runner.create();
+
+            // 舞台尺寸
+            let width = container.offsetWidth;
+            let height = container.offsetHeight;
+
+            // 边界墙壁
+            const walls = [];
+            const updateWalls = () => {
+                Composite.remove(world, walls);
+                walls.length = 0;
+                
+                let groundY = height; // 默认地面在底部
+                const line1 = document.querySelector('.line-1');
+                if (line1) {
+                    // 获取文字元素的位置，让地面位于文字上方
+                    const rect = line1.getBoundingClientRect();
+                    // rect.top 是相对于视口的，container 也是 100vh，所以可以直接用
+                    // 稍微往上提一点点，避免紧贴
+                    groundY = rect.top - 10;
+                }
+                
+                const wallOptions = { isStatic: true, render: { visible: false } };
+                
+                // 地面：中心坐标 y = groundY + 50 (因为高度是100，一半是50)
+                // 这样地面的上边缘就是 groundY
+                walls.push(Bodies.rectangle(width / 2, groundY + 50, width * 2, 100, wallOptions));
+                // 左墙
+                walls.push(Bodies.rectangle(-50, height / 2, 100, height * 2, wallOptions));
+                // 右墙
+                walls.push(Bodies.rectangle(width + 50, height / 2, 100, height * 2, wallOptions));
+                
+                World.add(world, walls);
+            };
+            updateWalls();
+
+            // 待生成的标签数据
+            const tagsData = [
+                { text: "会展策划和管理学硕士", type: "dark" },
+                { text: "数字媒体艺术学士", type: "light" },
+                { text: "何思萱", type: "dark", scale: 1.2 },
+                { text: "Aurora", type: "light" },
+                { text: "Tel：15811532687", type: "accent" },
+                { text: "wx：HSX12271727", type: "light" },
+                { text: "📮：hsx1227aurora@163.com", type: "dark" }
+            ];
+
+            const elements = []; // 存储 { body, element, type }
+
+            // 创建 DOM 元素和对应的物理 Body
+            function createTag(item) {
+                const el = document.createElement('div');
+                el.className = 'phy-tag ' + (item.type || 'light');
+                el.textContent = item.text;
+                if (item.scale) el.style.fontSize = `calc(clamp(14px, 1.5vw, 24px) * ${item.scale})`;
+                
+                // 随机层级
+                const layer = Math.floor(Math.random() * 5) + 1;
+                el.dataset.layer = layer;
+                el.style.zIndex = 10 + layer;
+                
+                container.appendChild(el);
+
+                // 获取尺寸
+                const rect = el.getBoundingClientRect();
+                const w = rect.width;
+                const h = rect.height;
+
+                // 初始位置：上方随机
+                const x = Math.random() * (width - w) + w / 2;
+                const y = -Math.random() * 800 - 100; // 错开掉落时间
+
+                const body = Bodies.rectangle(x, y, w, h, {
+                    frictionAir: 0.01, // 减少空气阻力，掉落更爽快
+                    restitution: 0.6,  // 增加弹性
+                    friction: 0.1,
+                    chamfer: { radius: h/2 }, // 圆角矩形碰撞
+                    render: { visible: false }
+                });
+
+                World.add(world, body);
+                elements.push({ body, element: el, w, h, type: 'tag' });
+            }
+
+            // 创建图片刚体
+            function createPhoto() {
+                const size = Math.min(width, height) * 0.25; // 相对尺寸
+                const el = document.createElement('div');
+                el.className = 'phy-img';
+                el.style.width = size + 'px';
+                el.style.height = size + 'px';
+                el.style.backgroundImage = 'url("./个人站素材/13fd0abd078c5c007e28afb6679606cc.jpg")';
+                
+                container.appendChild(el);
+                
+                const x = Math.random() * (width - size) + size/2;
+                const y = -500;
+                
+                const body = Bodies.rectangle(x, y, size, size, {
+                    frictionAir: 0.02,
+                    restitution: 0.5,
+                    friction: 0.2,
+                    chamfer: { radius: 16 }
+                });
+                
+                World.add(world, body);
+                elements.push({ body, element: el, w: size, h: size, type: 'photo' });
+            }
+
+            function createCircle(forceType) {
+                const r = 25 + Math.random() * 35;
+                const el = document.createElement('div');
+                
+                // 随机类型：普通圆、星星镂空圆、箭头镂空圆
+                let typeClass = 'phy-circle';
+                
+                if (forceType) {
+                    if (forceType === 'star') typeClass = 'phy-circle-star';
+                    else if (forceType === 'arrow') typeClass = 'phy-circle-arrow';
+                    else typeClass = 'phy-circle';
+                } else {
+                    const rand = Math.random();
+                    if (rand > 0.66) typeClass = 'phy-circle-star';
+                    else if (rand > 0.33) typeClass = 'phy-circle-arrow';
+                }
+                
+                el.className = `phy-tag phy-deco ${typeClass}`;
+                el.style.width = (r * 2) + 'px';
+                el.style.height = (r * 2) + 'px';
+                
+                // 给星星镂空圆换个颜色，比如强调色
+                if (typeClass === 'phy-circle-star') {
+                    el.style.backgroundColor = 'var(--accent)';
+                }
+                
+                container.appendChild(el);
+                
+                const x = Math.random() * width;
+                const y = -Math.random() * 500;
+                
+                const body = Bodies.circle(x, y, r, {
+                    frictionAir: 0.01,
+                    restitution: 0.8,
+                    friction: 0.05
+                });
+                
+                World.add(world, body);
+                elements.push({ body, element: el, w: r*2, h: r*2, type: 'circle' });
+            }
+
+            function createStar() {
+                const r = 40 + Math.random() * 20;
+                const el = document.createElement('div');
+                el.className = 'phy-tag phy-deco phy-star';
+                el.style.width = (r * 2) + 'px';
+                el.style.height = (r * 2) + 'px';
+                
+                container.appendChild(el);
+                
+                const x = Math.random() * width;
+                const y = -Math.random() * 500;
+                
+                const body = Bodies.polygon(x, y, 5, r, {
+                    frictionAir: 0.02,
+                    restitution: 0.6
+                });
+                
+                World.add(world, body);
+                elements.push({ body, element: el, w: r*2, h: r*2, type: 'star' });
+            }
+
+            // 初始化生成
+            // 先生成图片，让它可能被压在下面或者上面
+            // createPhoto();
+            tagsData.forEach(item => createTag(item));
+            // 生成一些装饰
+            createCircle('arrow'); // 必现一个箭头镂空圆
+            createCircle('star');  // 必现一个星星镂空圆
+            createCircle('normal'); // 必现一个普通圆
+
+            // 鼠标交互
+            const mouse = Mouse.create(container);
+            const mouseConstraint = MouseConstraint.create(engine, {
+                mouse: mouse,
+                constraint: {
+                    stiffness: 0.1, // 降低刚度，让拖拽稍微有点“拉扯感”
+                    damping: 0.1,
+                    render: { visible: false }
+                }
+            });
+            World.add(world, mouseConstraint);
+
+            // 解决鼠标滚动被拦截的问题
+            mouse.element.removeEventListener("mousewheel", mouse.mousewheel);
+            mouse.element.removeEventListener("DOMMouseScroll", mouse.mousewheel);
+
+            // 拖拽事件处理
+            let draggedBody = null;
+            Events.on(mouseConstraint, 'startdrag', function(event) {
+                draggedBody = event.body;
+                // 唤醒刚体，防止休眠导致拖不动
+                Body.setStatic(draggedBody, false);
+                
+                const item = elements.find(e => e.body === draggedBody);
+                if (item) {
+                    item.element.style.zIndex = 1000; // 拖拽时置顶
+                    item.element.style.transform = `scale(1.05)`;
+                    
+                    // 如果是 tag，加重阴影
+                    if (item.type === 'tag' || item.type === 'photo') {
+                        // 保持原来的 transform，只改 shadow 在 CSS active 中处理
+                    }
+                }
+            });
+
+            Events.on(mouseConstraint, 'enddrag', function(event) {
+                const item = elements.find(e => e.body === draggedBody);
+                if (item) {
+                    const layer = parseInt(item.element.dataset.layer || '1');
+                    item.element.style.zIndex = 10 + layer; // 恢复层级
+                    item.element.style.boxShadow = '';
+                    item.element.style.transform = '';
+                }
+                draggedBody = null;
+            });
+
+            // 渲染循环
+            (function render() {
+                Engine.update(engine, 1000 / 60);
+
+                elements.forEach(item => {
+                    const { body, element, w, h } = item;
+                    const x = body.position.x - w / 2;
+                    const y = body.position.y - h / 2;
+                    const angle = body.angle;
+                    
+                    // 同步位置和旋转
+                    element.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${angle}rad)`;
+                    
+                    // 边界检查：如果掉出屏幕太远（比如bug），重置位置
+                    if (body.position.y > height + 100) {
+                        Body.setPosition(body, { x: Math.random() * width, y: -100 });
+                        Body.setVelocity(body, { x: 0, y: 0 });
+                    }
+                });
+
+                requestAnimationFrame(render);
+            })();
+
+            // 窗口大小改变
+            window.addEventListener('resize', () => {
+                width = container.offsetWidth;
+                height = container.offsetHeight;
+                updateWalls();
+            });
+            
+            // 启动
+            Runner.run(runner, engine);
+        })();
+
+        // ---------------------------------------------------------
+        // 原有的卡片拖拽逻辑 (恢复原功能)
+        // ---------------------------------------------------------
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            let isDragging = false;
+            let offsetX, offsetY;
+            let isEnlarged = false;
+            let originalTransform = '';
+            
+            // 单击放大功能
+            card.addEventListener('click', function(e) {
+                // 防止拖拽时触发点击事件
+                if (isDragging) return;
+                
+                if (!isEnlarged) {
+                    // 保存原始transform
+                    originalTransform = card.style.transform || '';
+                    // 放大卡片
+                    card.style.transform = originalTransform.replace(/scale\([0-9.]+\)/g, '') + ' scale(1.1)';
+                    card.style.zIndex = '1000';
+                    card.style.position = 'fixed';
+                    card.style.left = e.clientX - card.offsetWidth * 0.55 + 'px';
+                    card.style.top = e.clientY - card.offsetHeight * 0.55 + 'px';
+                    card.style.boxShadow = '0 20px 40px rgba(0,0,0,0.2)';
+                    card.style.border = '2px solid var(--accent)';
+                    isEnlarged = true;
+                } else {
+                    // 恢复卡片
+                    card.style.transform = originalTransform;
+                    card.style.zIndex = '1';
+                    card.style.position = '';
+                    card.style.left = '';
+                    card.style.top = '';
+                    card.style.boxShadow = '0 4px 20px rgba(0,0,0,0.03)';
+                    card.style.border = '';
+                    isEnlarged = false;
+                }
+            });
+            
+            card.addEventListener('mousedown', startDrag);
+            card.addEventListener('touchstart', startDrag, { passive: false });
+            
+            function startDrag(e) {
+                isDragging = true;
+                
+                // 计算鼠标/触摸点相对于卡片左上角的位置
+                if (e.type === 'mousedown') {
+                    offsetX = e.clientX - card.getBoundingClientRect().left;
+                    offsetY = e.clientY - card.getBoundingClientRect().top;
+                } else {
+                    // e.preventDefault(); // 触摸时可能需要滚动，视情况而定
+                    offsetX = e.touches[0].clientX - card.getBoundingClientRect().left;
+                    offsetY = e.touches[0].clientY - card.getBoundingClientRect().top;
+                }
+                
+                // 添加移动和结束事件监听
+                document.addEventListener('mousemove', drag);
+                document.addEventListener('touchmove', drag, { passive: false });
+                document.addEventListener('mouseup', endDrag);
+                document.addEventListener('touchend', endDrag);
+                
+                // 提升卡片层级，使其在最上层
+                if (isEnlarged) {
+                    card.style.zIndex = '1001';
+                } else {
+                    card.style.zIndex = '1000';
+                }
+            }
+            
+            function drag(e) {
+                if (!isDragging) return;
+                if (!isEnlarged) return; // 只有放大后才能拖拽移动位置，或者根据原逻辑调整
+                
+                e.preventDefault();
+                
+                // 计算新位置
+                let clientX, clientY;
+                if (e.type === 'mousemove') {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                } else {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                }
+                
+                const newX = clientX - offsetX;
+                const newY = clientY - offsetY;
+                
+                // 设置卡片位置
+                card.style.position = 'fixed';
+                card.style.left = newX + 'px';
+                card.style.top = newY + 'px';
+            }
+            
+            function endDrag() {
+                isDragging = false;
+                
+                // 移除事件监听
+                document.removeEventListener('mousemove', drag);
+                document.removeEventListener('touchmove', drag);
+                document.removeEventListener('mouseup', endDrag);
+                document.removeEventListener('touchend', endDrag);
+                
+                // 恢复卡片状态
+                if (isEnlarged) {
+                    card.style.zIndex = '1000';
+                } else {
+                    card.style.zIndex = '1';
+                }
+            }
+        });
+        
+        // 恢复原有的 IntersectionObserver
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.animationPlayState = 'paused';
+            observer.observe(card);
+        });
+
+        // ---------------------------------------------------------
+        // 雷达图与数字增长动画
+        // ---------------------------------------------------------
+        (function() {
+            // 初始化雷达图
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const targetData = [75, 93, 70, 65, 90, 90]; // 目标数据：品牌策划, 活动执行, AI应用, 标准建设, 奖项申报, 视觉艺术
+            
+            // 初始数据全为0，用于动画
+            const initialData = [0, 0, 0, 0, 0, 0];
+            
+            const skillsChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['品牌策划', '活动执行', 'AI应用', '标准建设', '奖项申报', '视觉艺术'],
+                    datasets: [{
+                        label: '能力维度',
+                        data: initialData, // 初始为0
+                        backgroundColor: 'rgba(255, 77, 0, 0.2)', 
+                        borderColor: '#FF4D00',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#FF4D00',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#FF4D00'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true, color: 'rgba(0,0,0,0.1)' },
+                            grid: { color: 'rgba(0,0,0,0.1)' },
+                            pointLabels: {
+                                font: { size: 14, family: '"PingFang SC", sans-serif', weight: 'bold' },
+                                color: '#111'
+                            },
+                            ticks: { display: false, backdropColor: 'transparent' },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: 'rgba(0,0,0,0.8)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            padding: 10,
+                            displayColors: false
+                        }
+                    },
+                    animation: {
+                        duration: 2000,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+
+            // 监听雷达图区域的可见性，触发动画
+            const chartContainer = document.querySelector('.intro-chart-container');
+            const chartObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // 触发动画：更新数据
+                        skillsChart.data.datasets[0].data = targetData;
+                        skillsChart.update();
+                        chartObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            chartObserver.observe(chartContainer);
+
+            // 数字增长动画
+            const stats = document.querySelectorAll('.stat-num');
+            const statObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-target'));
+                        const suffix = entry.target.querySelector('span').innerText;
+                        let count = 0;
+                        const duration = 2000; // 2秒
+                        const step = Math.ceil(target / (duration / 16)); // 每帧增加的数值
+                        
+                        const updateCount = () => {
+                            count += step;
+                            if (count > target) count = target;
+                            entry.target.innerHTML = count + '<span>' + suffix + '</span>';
+                            
+                            if (count < target) {
+                                requestAnimationFrame(updateCount);
+                            }
+                        };
+                        
+                        updateCount();
+                        statObserver.unobserve(entry.target); // 只触发一次
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            stats.forEach(stat => statObserver.observe(stat));
+        })();
+
+        // ---------------------------------------------------------
+        // Ask HSX 功能 - 带知识库
+        // ---------------------------------------------------------
+        function fillInput(text) {
+            document.getElementById('hsxInput').value = text;
+        }
+
+        function askHSX() {
+            const input = document.getElementById('hsxInput');
+            const responseDiv = document.getElementById('aiResponse');
+            const query = input.value.trim();
+            
+            if (!query) return;
+
+            // 模拟 AI 回复
+            responseDiv.style.display = 'block';
+            responseDiv.innerHTML = 'Thinking...';
+            
+            setTimeout(() => {
+                let answer = "";
+                const q = query.toLowerCase();
+                
+                // 知识库 - 核心优势
+                if (q.includes("优势") || q.includes("竞争力") || q.includes("特长")) {
+                    answer = "<strong>HSX (AI):</strong> 我最大的优势是<b>“策略+落地双栖能力”</b>与<b>“高压场景应变力”</b>。在奖项申报上累计输出 <b>172 项</b>，文字量约 <b>100 万+</b>，并推动获得国家部委等省市级奖项 <b>100+ 项</b>。这让我既能做前端策划，也能把复杂任务稳定落地。";
+                
+                // 知识库 - AI 相关
+                } else if (q.includes("ai") || q.includes("人工智能") || q.includes("影响")) {
+                    answer = "<strong>HSX (AI):</strong> AI 是我的<b>“超级画笔”</b>，而非替代者。从主导数字人“小薇”直播，到独立搭建这个个人网站，我利用 AI 拓宽表达边界，将抽象策划转化为现实。虽非代码出身，但我也是 AI 实践者，善于通过工具组合（PS+Sai+Pr+AI）实现创意落地。";
+                
+                // 知识库 - 危机管理
+                } else if (q.includes("危机") || q.includes("突发") || q.includes("管理")) {
+                    answer = "<strong>HSX (AI):</strong> 在 <b>63 场</b>论坛与峰会的历练中，我总结出一套“预案前置 + 现场补位 + 复盘闭环”的方法。以千人级论坛为例，我会提前拆分风险清单、准备 Plan B，并在现场按优先级快速协调资源，确保关键节点不失控。";
+                
+                // 知识库 - 工作风格
+                } else if (q.includes("风格") || q.includes("性格") || q.includes("mbti") || q.includes("驱动")) {
+                    answer = "<strong>HSX (AI):</strong> 我是<b>“责任驱动型 ENFP”</b>。🔥 拥有 ENFP 的热情与创意，但内核是高度的责任感。我信奉“一切问题皆有解决方案”，这种信念驱动我在复杂环境中快速学习新技能（如 AI 建模）。我享受把“难事”通过学习内化为日常工作的过程，这种<b>“难转易”</b>的掌控感是我最大的职业驱动力。";
+                
+                // 知识库 - 跨界与未来
+                } else if (q.includes("跨界") || q.includes("规划") || q.includes("未来")) {
+                    answer = "<strong>HSX (AI):</strong> 我不断跨界（从重庆到马德里再到北京），是因为我致力于<b>“拓展能力半径”</b>。我不设限，无论是品牌策划、活动执行还是技术应用。未来，我希望继续作为一名“技术驱动型”的创意操盘手，用同频沟通和责任闭环，去解决更复杂的问题，创造被记住的品牌时刻。";
+                
+                // 知识库 - 联系信息
+                } else if (q.includes("联系") || q.includes("合作") || q.includes("邮箱") || q.includes("微信") || q.includes("电话") || q.includes("手机")) {
+                    answer = "<strong>HSX (AI):</strong> 随时欢迎交流！您可以通过以下方式联系我：<br>📞 手机号：15811532687<br>📮 邮箱：hsx1227aurora@163.com<br>💬 微信：HSX12271727<br>让我们一起创造点什么吧！";
+                
+                // 知识库 - 教育背景
+                } else if (q.includes("教育") || q.includes("学历") || q.includes("背景")) {
+                    answer = "<strong>HSX (AI):</strong> 我拥有会展策划和管理学硕士学位，以及数字媒体艺术学士学位。这种跨学科背景让我既能从战略高度思考问题，又能从创意角度解决问题。此外，我还持有 AI 人工智能高级工程师证书，持续拓展自己的技术能力。";
+                
+                // 知识库 - 案例经验
+                } else if (q.includes("案例") || q.includes("经验") || q.includes("项目")) {
+                    answer = "<strong>HSX (AI):</strong> 我的代表性成果包括：<br>• 2025 科创汇联高峰论坛：千人级现场统筹，云端观看 <b>490 万+</b><br>• 奖项申报累计输出 <b>172 项</b>，获国家部委等省市级奖项 <b>100+ 项</b><br>• 累计独立执行及深度参与论坛/峰会 <b>63 场</b><br>• 海外社媒累计发布视频 <b>200+</b><br>• 企业舆情负面案件信息撤销成功率 <b>75%</b>";
+                
+                // 知识库 - 标准与备案
+                } else if (q.includes("标准") || q.includes("备案") || q.includes("政务") || q.includes("大模型")) {
+                    answer = "<strong>HSX (AI):</strong> 我参与了国内首个虚拟数字人标准《虚拟数字人多模态交互信息标准》制定工作，覆盖 <b>12345 政务服务</b>、数据要素与数字人应用场景。同时执行公司大模型相关流程，推动完成政务垂类生成式人工智能服务及算法备案。";
+                
+                // 知识库 - 营销数据
+                } else if (q.includes("edm") || q.includes("邮件") || q.includes("打开率") || q.includes("点击率") || q.includes("转化率") || q.includes("社媒") || q.includes("海外")) {
+                    answer = "<strong>HSX (AI):</strong> 我从 0 到 1 搭建海外社媒矩阵，覆盖 <b>5 大平台</b>（Facebook/Twitter/Instagram/YouTube/TikTok），累计发布视频 <b>200+</b>。国内 EDM 方面实现 <b>95% 打开率</b>、<b>98% 点击率</b>、<b>23% 转化率</b>。";
+                
+                // 知识库 - 实习与跨文化经历
+                } else if (q.includes("实习") || q.includes("西班牙") || q.includes("马德里") || q.includes("电视台")) {
+                    answer = "<strong>HSX (AI):</strong> 我在西班牙马德里有活动策划与支持经验，参与过跨机构活动执行与拍摄剪辑，也协助马德里电视台相关中国年直播支持项目。这段经历让我在跨文化沟通、现场执行和应急协同上形成了很强的方法论。";
+                
+                // 知识库 - 服务内容
+                } else if (q.includes("服务") || q.includes("业务") || q.includes("合作")) {
+                    answer = "<strong>HSX (AI):</strong> 我提供的服务包括：<br>• 品牌策划与推广<br>• 活动执行与管理<br>• 奖项申报与材料撰写<br>• AI 应用与技术整合<br>• 视觉艺术与创意设计<br>• 危机公关与舆情管理";
+                
+                // 知识库 - 个人介绍
+                } else if (q.includes("介绍") || q.includes("你好") || q.includes("是谁")) {
+                    answer = "<strong>HSX (AI):</strong> 你好！我是何思萱（Aurora），一名技术驱动型创意人。拥有会展策划和管理学硕士学位，以及数字媒体艺术学士学位。我擅长将艺术审美与技术应用相结合，为品牌创造独特的体验价值。我热衷于跨界探索，不断拓展自己的能力半径。";
+                
+                // 默认回答
+                } else {
+                    answer = "<strong>HSX (AI):</strong> 这个问题很有趣！作为一个数字分身，我还在学习中。简单来说，我致力于通过‘艺术+技术’的融合，为品牌创造独特的体验价值。您可以看看我的案例，或者直接联系我的本体进行更深度的交流。我的联系方式是：📞 15811532687，📮 hsx1227aurora@163.com。";
+                }
+                
+                responseDiv.innerHTML = answer;
+            }, 800);
+        }
+
+        // ---------------------------------------------------------
+        // 案例现场 - 活动图片滚动播放（放在视频右侧）
+        // ---------------------------------------------------------
+        (function() {
+            const viewport = document.getElementById('activityThumbViewport');
+            if (!viewport) return;
+
+            const base = './个人站素材/活动/';
+            // 读取活动目录里的全部图片（不含 mp4）
+            const imageNames = [
+                'IMG_1615 2.JPG.JPG',
+                'IMG_3342 2.HEIC.JPEG',
+                'IMG_3403 2.HEIC.JPEG',
+                'IMG_6665 2.jpg',
+                'IMG_6680.jpg',
+                'c44e7d5a6035089133c1dcdd1ffe634d 2.JPEG',
+                'e33d17f3f85c21ad564a4e7ba5ed7fa7.jpg',
+                'e75b7bcca221cd041c952a2e7c0ff65e 2.JPEG'
+            ];
+
+            const imageSrcs = imageNames.map(name => base + name);
+
+            const track = document.createElement('div');
+            track.className = 'case-scroll-track';
+            viewport.appendChild(track);
+
+            const normalizeUrl = (p) => p.replace(/ /g, '%20');
+
+            function createItem(src, idx) {
+                const item = document.createElement('div');
+                item.className = 'case-scroll-item';
+                const img = document.createElement('img');
+                const normalizedSrc = normalizeUrl(src);
+                img.src = normalizedSrc;
+                img.alt = `活动图片 ${idx + 1}`;
+                // 添加加载事件监听
+                img.onload = () => {
+                    console.log(`✓ 活动图片加载成功: ${normalizedSrc}`);
+                };
+                img.onerror = () => {
+                    console.error(`✗ 活动图片加载失败: ${normalizedSrc}`);
+                    item.style.opacity = '0.5';
+                    item.style.backgroundColor = '#ffcccc';
+                };
+                item.appendChild(img);
+                return item;
+            }
+
+            // 复制两份，便于无缝循环
+            imageSrcs.forEach((src, idx) => track.appendChild(createItem(src, idx)));
+            imageSrcs.forEach((src, idx) => track.appendChild(createItem(src, idx + imageSrcs.length)));
+
+            let offsetY = 0;
+            let loopHeight = 0;
+            let lastTime = 0;
+            let paused = false;
+            let isDragging = false;
+            let dragStartY = 0;
+            let dragStartOffset = 0;
+
+            const autoSpeed = 26; // px/s，向上滚动
+
+            function recalc() {
+                // track 里有两份图片，因此一半高度就是循环边界
+                loopHeight = track.scrollHeight / 2;
+                normalizeOffset();
+                apply();
+            }
+
+            function normalizeOffset() {
+                if (loopHeight <= 0) return;
+                while (offsetY <= -loopHeight) offsetY += loopHeight;
+                while (offsetY > 0) offsetY -= loopHeight;
+            }
+
+            function apply() {
+                track.style.transform = `translate3d(0, ${offsetY}px, 0)`;
+            }
+
+            function tick(ts) {
+                if (!lastTime) lastTime = ts;
+                const dt = (ts - lastTime) / 1000;
+                lastTime = ts;
+
+                if (!paused && !isDragging && loopHeight > 0) {
+                    offsetY -= autoSpeed * dt;
+                    normalizeOffset();
+                    apply();
+                }
+                requestAnimationFrame(tick);
+            }
+
+            viewport.addEventListener('mouseenter', () => { paused = true; });
+            viewport.addEventListener('mouseleave', () => { paused = false; });
+
+            viewport.addEventListener('pointerdown', (e) => {
+                paused = true;
+                isDragging = true;
+                dragStartY = e.clientY;
+                dragStartOffset = offsetY;
+                viewport.classList.add('dragging');
+                viewport.setPointerCapture(e.pointerId);
+            });
+
+            viewport.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const dy = e.clientY - dragStartY;
+                offsetY = dragStartOffset + dy;
+                normalizeOffset();
+                apply();
+            });
+
+            function endDrag() {
+                isDragging = false;
+                viewport.classList.remove('dragging');
+                paused = false;
+            }
+
+            viewport.addEventListener('pointerup', endDrag);
+            viewport.addEventListener('pointercancel', endDrag);
+            viewport.addEventListener('pointerleave', () => {
+                if (isDragging) endDrag();
+            });
+
+            viewport.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const delta = e.deltaY;
+                offsetY += delta; // wheel 向下 => 图片向下
+                normalizeOffset();
+                apply();
+            }, { passive: false });
+
+            window.addEventListener('resize', recalc);
+            window.addEventListener('load', recalc);
+            recalc();
+            requestAnimationFrame(tick);
+        })();
+
+        // ---------------------------------------------------------
+        // 艺术画廊 - 横向循环滚动 + 手动拖拽
+        // ---------------------------------------------------------
+        (function() {
+            const galleryContainer = document.getElementById('artGallery');
+            if (!galleryContainer) return;
+
+            const artImages = [
+                './个人站素材/画/9d2a5138aea670ecf5851284cbeb48c3.JPG',
+                './个人站素材/画/IMG_6687.JPG',
+                './个人站素材/画/IMG_6688.JPG',
+                './个人站素材/画/IMG_6689.JPG',
+                './个人站素材/画/IMG_6690.JPG',
+                './个人站素材/画/IMG_6691.JPG',
+                './个人站素材/画/IMG_6692.JPG',
+                './个人站素材/画/IMG_6693.JPG',
+                './个人站素材/画/IMG_6694.JPG',
+                './个人站素材/画/IMG_6695.JPG',
+                './个人站素材/画/IMG_6696.JPG',
+                './个人站素材/画/IMG_6697.JPG',
+                './个人站素材/画/IMG_6698.JPG',
+                './个人站素材/画/IMG_6699.JPG',
+                './个人站素材/画/b84037cc04215134f674f4765de10b60.JPG'
+            ];
+
+            const photoImages = [
+                './个人站素材/摄影/0cb5ac134d500f8afe09321aeae965d4.JPEG',
+                './个人站素材/摄影/0dd09f37030c7486a3c38d19751edcc5.JPEG',
+                './个人站素材/摄影/34f697fa3309294b6469cbfda5fdd05f.JPEG',
+                './个人站素材/摄影/4680d86fc5bea827e929f53e285d8761.JPEG',
+                './个人站素材/摄影/75847178aa640404f731e624643724a3.JPEG',
+                './个人站素材/摄影/85c3ee5ded2ab14b039dbcbb618752db.JPEG',
+                './个人站素材/摄影/8785b33610b228224a12354d7fbd9b65.JPEG',
+                './个人站素材/摄影/8987738cf1f86e1a7c20a3d3b61f2816.JPEG',
+                './个人站素材/摄影/9b7b0daf7885d4df63192efa7b9745e4.JPEG',
+                './个人站素材/摄影/IMG_7689.jpeg',
+                './个人站素材/摄影/IMG_7701.jpeg',
+                './个人站素材/摄影/a60ef14b93c95aa34d4f5027de48c6d8.JPEG',
+                './个人站素材/摄影/ab204b500fa7ceb717c6246daf7b4f06.JPEG',
+                './个人站素材/摄影/c945d223437226131fd7cd444443653a.HEIC',
+                './个人站素材/摄影/dbd528c72ff749ddc9dbad487c323fcf.JPEG',
+                './个人站素材/摄影/fa238c2893a7061339ea3440ab42676b.JPEG',
+                './个人站素材/摄影/fa734684af63eb12b66e7fe089c8e2c8.JPEG',
+                './个人站素材/摄影/fba752b43ea37d1fb3817ab91fdeaf80.JPEG'
+            ];
+
+            const allImages = [...artImages, ...photoImages];
+            if (allImages.length === 0) return;
+
+            const viewport = document.createElement('div');
+            viewport.className = 'gallery-scroll-viewport';
+            const track = document.createElement('div');
+            track.className = 'gallery-scroll-track';
+            viewport.appendChild(track);
+            galleryContainer.appendChild(viewport);
+
+            function createCard(src, idx) {
+                const item = document.createElement('div');
+                item.className = 'gallery-item';
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = `艺术视界作品 ${idx + 1}`;
+                // 添加加载事件监听
+                img.onload = () => {
+                    console.log(`✓ 艺术画廊图片加载成功: ${src}`);
+                };
+                img.onerror = () => {
+                    console.error(`✗ 艺术画廊图片加载失败: ${src}`);
+                    item.style.opacity = '0.5';
+                    item.style.backgroundColor = '#ffcccc';
+                };
+                item.appendChild(img);
+                return item;
+            }
+
+            allImages.forEach((src, idx) => track.appendChild(createCard(src, idx)));
+            allImages.forEach((src, idx) => track.appendChild(createCard(src, idx)));
+
+            let loopWidth = 0;
+            let offsetX = 0;
+            let lastTime = 0;
+            let isDragging = false;
+            let dragStartX = 0;
+            let dragStartOffset = 0;
+            const autoSpeed = 30; // px/s，向右滚动
+
+            function recalcLoopWidth() {
+                loopWidth = track.scrollWidth / 2;
+                if (loopWidth <= 0) return;
+                if (offsetX === 0) offsetX = -loopWidth;
+                normalizeOffset();
+                applyTransform();
+            }
+
+            function normalizeOffset() {
+                if (loopWidth <= 0) return;
+                while (offsetX >= 0) offsetX -= loopWidth;
+                while (offsetX < -loopWidth) offsetX += loopWidth;
+            }
+
+            function applyTransform() {
+                track.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+            }
+
+            function animate(ts) {
+                if (!lastTime) lastTime = ts;
+                const dt = (ts - lastTime) / 1000;
+                lastTime = ts;
+
+                if (!isDragging && loopWidth > 0) {
+                    offsetX += autoSpeed * dt;
+                    normalizeOffset();
+                    applyTransform();
+                }
+                requestAnimationFrame(animate);
+            }
+
+            function startDrag(clientX) {
+                isDragging = true;
+                dragStartX = clientX;
+                dragStartOffset = offsetX;
+                viewport.classList.add('dragging');
+            }
+
+            function moveDrag(clientX) {
+                if (!isDragging) return;
+                const dx = clientX - dragStartX;
+                offsetX = dragStartOffset + dx;
+                normalizeOffset();
+                applyTransform();
+            }
+
+            function endDrag() {
+                isDragging = false;
+                viewport.classList.remove('dragging');
+                normalizeOffset();
+                applyTransform();
+            }
+
+            viewport.addEventListener('pointerdown', (e) => {
+                startDrag(e.clientX);
+                viewport.setPointerCapture(e.pointerId);
+            });
+
+            viewport.addEventListener('pointermove', (e) => moveDrag(e.clientX));
+            viewport.addEventListener('pointerup', endDrag);
+            viewport.addEventListener('pointercancel', endDrag);
+            viewport.addEventListener('pointerleave', () => {
+                if (isDragging) endDrag();
+            });
+
+            viewport.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const delta = e.deltaX !== 0 ? e.deltaX : e.deltaY;
+                offsetX -= delta;
+                normalizeOffset();
+                applyTransform();
+            }, { passive: false });
+
+            window.addEventListener('resize', recalcLoopWidth);
+            window.addEventListener('load', recalcLoopWidth);
+            recalcLoopWidth();
+            requestAnimationFrame(animate);
+        })();
+
+        // ========== 国际化翻译系统 ==========
+        const i18nData = {
+            zh: {
+                hero: {
+                    title: "关于我的N种可能",
+                    subtitle: "我不定义边界，我只打碎它"
+                },
+                stats: {
+                    stat1: "累计输出奖项申报文字",
+                    stat2: "累计国家部委等省市级奖项",
+                    stat3: "品牌论坛云端观看人次",
+                    stat4: "国内各类展会、论坛和行业峰会活动执行策划",
+                    stat5: "企业舆情负面案件信息的撤销成功率"
+                },
+                ask: {
+                    title: "Ask HSX (AI Version)",
+                    subtitle: "\"想了解更多？输入关键词，让 AI 替我回答你关于专业、经历或合作的问题。\"",
+                    placeholder: "例如：你的核心竞争力是什么？",
+                    send: "发送",
+                    q1: "你的核心优势是什么？",
+                    q2: "如何看待AI对设计行业的影响？",
+                    q3: "在危机中如何处理突发状况？",
+                    q4: "你的工作风格是怎样的？",
+                    q5: "你如何看待跨界？",
+                    q6: "你做过哪些标准和备案工作？",
+                    q7: "你的EDM与海外社媒数据怎么样？"
+                },
+                cards: {
+                    title: "专业档案",
+                    c1_title: "艺术进化论",
+                    c1_text: "\"审美是我的底层代码，执行是我的交互界面。\" 作为硕士，我深知活动不仅是流程堆砌。数媒训练赋予我独特的\"导演视角\"：策划时预判视觉张力，执行时用专业设计语言降本增效。",
+                    c3_title: "核心案例",
+                    c3_text: "在 2025 科创汇联高峰论坛中，通过精准研读政策并申报，实现场地费全免，统筹千人级现场，达成 490 万+ 云端观看量。",
+                    c8_title: "专业技能",
+                    c8_text: "会展策划 · 活动执行 · 数字媒体设计 · AI 应用 · 项目管理 · 营销传播",
+                    s1: "省市级奖项申报成功",
+                    s2: "峰会活动执行经验",
+                    s3: "海外社媒视频剪辑发布",
+                    s4: "EDM 最高打开率"
+                },
+                cases: {
+                    title: "案例现场",
+                    subtitle: "用一支镜头和几张照片，记录从<b>策略落地</b>到<b>现场执行</b>的完整闭环。这里放的是我亲自操盘或深度参与的活动片段。",
+                    c1_label: "KEY CASE · HIGHLIGHT VIDEO",
+                    c1_title: "2025 科创汇联高峰论坛 · 精剪回顾",
+                    c1_meta: "千人级现场 / 490 万+ 云端观看 / 全流程统筹执行",
+                    c1_note: "* 视频为占位示例，请将路径替换为你自己的活动短片（支持 mp4），即可在网页中直接播放。",
+                    c2_label: "PHOTO STORY · CASE BOARD",
+                    c2_title: "展会与峰会现场片段",
+                    c2_meta: "从前期筹备到灯光亮起，每一帧都是\"责任感\"的注脚。",
+                    c2_note: "* 若暂时没有素材，也可以先使用占位图片，后续再逐步替换为真实项目。"
+                },
+                tags: {
+                    political: "政企沟通",
+                    resources: "资源整合",
+                    execution: "极致执行",
+                    summit: "峰会执行",
+                    exhibition: "展会搭建",
+                    stage: "舞美设计",
+                    control: "现场控场"
+                },
+                gallery: {
+                    title: "艺术视界",
+                    subtitle: "\"镜头捕捉瞬间，画笔重构世界。这里存放着我对光影的偏执与色彩的狂想。\""
+                }
+            },
+            en: {
+                hero: {
+                    title: "N Possibilities About Me",
+                    subtitle: "I don't define boundaries, I shatter them"
+                },
+                stats: {
+                    stat1: "Award Application Documents Delivered",
+                    stat2: "National & Provincial Awards Won",
+                    stat3: "Brand Forum Online Viewers",
+                    stat4: "Exhibitions, Conferences & Summit Execution Experience",
+                    stat5: "Crisis PR Negative Information Removal Success Rate"
+                },
+                ask: {
+                    title: "Ask HSX (AI Version)",
+                    subtitle: "\"Want to know more? Enter keywords and let AI answer your questions about my expertise, experience, or collaboration opportunities.\"",
+                    placeholder: "e.g., What are your core competencies?",
+                    send: "Send",
+                    q1: "What are your core advantages?",
+                    q2: "How do you view AI's impact on the design industry?",
+                    q3: "How do you handle emergencies in crises?",
+                    q4: "What is your working style?",
+                    q5: "What do you think about cross-border collaboration?",
+                    q6: "What standards and filing work have you done?",
+                    q7: "What are your EDM and overseas social media metrics?"
+                },
+                cards: {
+                    title: "Professional Portfolio",
+                    c1_title: "Art Evolution Theory",
+                    c1_text: "\"Aesthetics is my underlying code, execution is my interface.\" As a master's graduate, I understand events are more than process stacking. My media training gave me a unique \"director's perspective\": foreseeing visual impact during planning and using professional design language to optimize execution.",
+                    c3_title: "Key Case",
+                    c3_text: "In the 2025 SciTech Innovation Summit, through precise policy research and proposal submission, I achieved zero venue costs, managed a thousand-person scale event, and reached 4.9M+ online viewers.",
+                    c8_title: "Professional Skills",
+                    c8_text: "Exhibition Planning · Event Execution · Digital Media Design · AI Applications · Project Management · Marketing & Communications",
+                    s1: "Provincial Awards Successfully Submitted",
+                    s2: "Summit Event Execution Experience",
+                    s3: "Overseas Social Media Videos Published",
+                    s4: "EDM Highest Open Rate"
+                },
+                cases: {
+                    title: "Case Highlights",
+                    subtitle: "Through a lens and photographs, I document the complete cycle from <b>strategy implementation</b> to <b>on-site execution</b>. These are event segments I personally orchestrated or deeply participated in.",
+                    c1_label: "KEY CASE · HIGHLIGHT VIDEO",
+                    c1_title: "2025 SciTech Innovation Summit · Event Highlights",
+                    c1_meta: "Thousand-person scale / 4.9M+ online views / Full process orchestration",
+                    c1_note: "* This is a placeholder video. Replace the path with your own event footage (mp4 format) for direct playback.",
+                    c2_label: "PHOTO STORY · CASE BOARD",
+                    c2_title: "Exhibition & Summit Moments",
+                    c2_meta: "From pre-production to lights-up, every frame reflects my \"sense of responsibility.\"",
+                    c2_note: "* Without materials, placeholder images work fine. Update with real projects progressively."
+                },
+                tags: {
+                    political: "Government Relations",
+                    resources: "Resource Integration",
+                    execution: "Supreme Execution",
+                    summit: "Summit Execution",
+                    exhibition: "Exhibition Setup",
+                    stage: "Stage Design",
+                    control: "On-site Management"
+                },
+                gallery: {
+                    title: "Art Gallery",
+                    subtitle: "\"Cameras capture moments, brushes reconstruct worlds. Here lies my obsession with light and color's wildest dreams.\""
+                }
+            }
+        };
+
+        // 翻译函数
+        function translatePage(lang) {
+            const translations = i18nData[lang] || i18nData.zh;
+            
+            // 翻译所有 data-i18n 属性
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const keys = key.split('.');
+                let value = translations;
+                
+                for (const k of keys) {
+                    value = value[k];
+                    if (!value) break;
+                }
+                
+                if (value) {
+                    el.innerHTML = value;
+                }
+            });
+            
+            // 翻译所有 placeholder 属性
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                const keys = key.split('.');
+                let value = translations;
+                
+                for (const k of keys) {
+                    value = value[k];
+                    if (!value) break;
+                }
+                
+                if (value) {
+                    el.placeholder = value;
+                }
+            });
+            
+            // 更新 HTML lang 属性
+            document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        }
+
+        // ========== 语言切换功能 ==========
+        (function() {
+            const langToggle = document.getElementById('langToggle');
+            if (!langToggle) return;
+
+            const langOptions = langToggle.querySelectorAll('.lang-option');
+            let currentLang = localStorage.getItem('siteLang') || 'zh';
+
+            // 初始化语言状态
+            function updateLangUI() {
+                langOptions.forEach(option => {
+                    const lang = option.getAttribute('data-lang');
+                    if (lang === currentLang) {
+                        option.classList.remove('inactive');
+                        option.classList.add('active');
+                    } else {
+                        option.classList.remove('active');
+                        option.classList.add('inactive');
+                    }
+                });
+                
+                // 翻译页面内容
+                translatePage(currentLang);
+                
+                // 保存到本地存储
+                localStorage.setItem('siteLang', currentLang);
+                
+                // 触发自定义语言切换事件
+                window.dispatchEvent(new CustomEvent('languageChange', { detail: { lang: currentLang } }));
+                
+                console.log(`🌐 语言已切换到: ${currentLang === 'en' ? 'English' : '中文'}`);
+            }
+
+            // 点击语言选项
+            langOptions.forEach(option => {
+                option.addEventListener('click', (e) => {
+                    const lang = option.getAttribute('data-lang');
+                    if (lang !== currentLang) {
+                        currentLang = lang;
+                        updateLangUI();
+                    }
+                });
+            });
+
+            // 页面加载完成后初始化语言
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', updateLangUI);
+            } else {
+                updateLangUI();
+            }
+
+            // 获取当前语言的方法（可供其他脚本使用）
+            window.getCurrentLanguage = () => currentLang;
+            window.setLanguage = (lang) => {
+                if (['zh', 'en'].includes(lang) && lang !== currentLang) {
+                    currentLang = lang;
+                    updateLangUI();
+                }
+            };
+        })();
+
+        // ========== 全局图片加载追踪 ==========
+        window.addEventListener('load', () => {
+            const allImgs = document.querySelectorAll('img');
+            const loadedImgs = Array.from(allImgs).filter(img => img.complete && img.naturalHeight > 0);
+            const failedImgs = Array.from(allImgs).filter(img => img.complete && img.naturalHeight === 0);
+            
+            console.log(`%c📊 图片加载报告`, 'color: #4CAF50; font-size: 16px; font-weight: bold;');
+            console.log(`   总计: ${allImgs.length} 张图片`);
+            console.log(`   ✓ 成功加载: ${loadedImgs.length} 张`);
+            if (failedImgs.length > 0) {
+                console.log(`   ✗ 加载失败: ${failedImgs.length} 张`);
+                failedImgs.forEach(img => {
+                    console.warn(`   ✗ 失败: ${img.src}`);
+                });
+            } else {
+                console.log(`   🎉 所有图片加载成功！`);
+            }
+        });
+    </script>
+</body>
+</html>
